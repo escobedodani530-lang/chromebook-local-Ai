@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111f">
+<meta name="description" content="CHROMIA AI 5.1 Nemotron Edition — browser client for a user-configured OpenAI-compatible inference endpoint.">
+<title>CHROMIA AI 5.1 · Nemotron Edition</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--panel2:#172943;--line:#2a4260;--text:#edf5ff;--muted:#9eb1c9;--teal:#65e3d0;--blue:#8eafff;--red:#ff9ba8;--green:#7de3ad}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% -10%,#173653 0,transparent 42%),radial-gradient(ellipse at 95% 20%,#2a1c4a 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header,main{max-width:980px;margin:auto;padding-left:16px;padding-right:16px}header{padding-top:24px;padding-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#258b8a,#7657b6);font-size:23px}h1{font-size:21px;letter-spacing:.07em;margin:0}.sub{font-size:11px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}.version{font-size:11px;color:var(--teal);border:1px solid #36766f;border-radius:99px;padding:5px 9px}
+main{padding-top:8px;padding-bottom:30px}.panel{border:1px solid var(--line);background:linear-gradient(145deg,#121f32f2,#0d1727f2);border-radius:17px;margin-bottom:14px;overflow:hidden}.pad{padding:16px}h2{font-size:15px;margin:0 0 5px}.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:12px;color:#c4d4e8}input,textarea,select{width:100%;font:inherit;color:var(--text);background:#0a1728;border:1px solid #304965;border-radius:10px;padding:10px 11px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--teal)}textarea{min-height:70px;max-height:180px;resize:vertical}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 13px}button:hover:not(:disabled){border-color:var(--teal)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:linear-gradient(120deg,#187b78,#345da4);border-color:#3d9f9e;font-weight:700}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.notice{background:#14253b;border:1px solid #2a4566;border-radius:11px;padding:11px 12px;font-size:12px;color:#c4d8ee;margin-top:12px}.notice strong{color:var(--teal)}#status{font-size:12px;margin-top:10px;white-space:pre-wrap}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:#ffd17d}
+#chat{min-height:270px;max-height:52vh;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:12px}.welcome{margin:auto;text-align:center;max-width:550px;padding:30px 12px;color:var(--muted)}.msg{max-width:90%;padding:11px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user{align-self:flex-end;background:#203c65;border:1px solid #315582}.msg.ai{align-self:flex-start;background:#16243a;border:1px solid #2a405f}.who{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:#a6bdd8;margin-bottom:5px}.chathead{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.composer{padding:13px;border-top:1px solid var(--line);background:#0c1523}.composerfoot{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;margin-top:9px}footer{text-align:center;color:#8294aa;font-size:11px;padding:10px 0 18px}a{color:var(--teal)}
+@media(max-width:600px){header{padding-top:17px}.grid{grid-template-columns:1fr}#chat{max-height:55vh}.msg{max-width:97%}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div><div><h1>CHROMIA AI</h1><div class="sub">Nemotron cloud intelligence · Chromebook edition</div></div></div><span class="version">VERSION 5.1 · PREVIEW</span></header>
+<main>
+<section class="panel pad">
+<h2>Online model connection</h2>
+<p class="muted small">This browser client targets NVIDIA Nemotron 3 Nano 30B A3B FP8 through an OpenAI-compatible inference endpoint. The model is hosted remotely; it is not downloaded to this Chromebook.</p>
+<div class="grid">
+<div class="field full"><label for="endpoint">Inference endpoint base URL</label><input id="endpoint" type="url" placeholder="https://your-provider.example/v1" autocomplete="url"></div>
+<div class="field"><label for="model">Model ID</label><input id="model" value="nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8" autocomplete="off"></div>
+<div class="field"><label for="key">API key (kept in page memory only)</label><input id="key" type="password" placeholder="Paste provider key" autocomplete="off" spellcheck="false"></div>
+<div class="field"><label for="maxTokens">Maximum response tokens</label><select id="maxTokens"><option value="256">256 · shorter</option><option value="512" selected>512 · balanced</option><option value="1024">1024 · longer</option></select></div>
+<div class="field"><label for="temperature">Temperature</label><select id="temperature"><option value="0.6">0.6 · focused</option><option value="0.8" selected>0.8 · balanced</option><option value="1.0">1.0 · reasoning</option></select></div>
+</div>
+<div class="actions" style="margin-top:12px"><button id="test" class="primary">Test connection</button><button id="forget">Clear API key</button><a href="./CHROMIA.html">Open existing local-model prototype</a></div>
+<div id="status" class="muted" role="status" aria-live="polite">Not connected. Add a compatible hosted endpoint and your own key to test.</div>
+<div class="notice"><strong>Important:</strong> The model weights are not hosted by this page. You must have access to a provider or server that has actually deployed this exact model and exposes an OpenAI-compatible <code>/chat/completions</code> endpoint. A model name alone does not create hosting or free inference. Never put your API key in GitHub. The key is not saved to localStorage, but it is sent to the endpoint you enter.</div>
+</section>
+<section class="panel">
+<div class="chathead"><div><strong>Conversation</strong><div class="muted small" id="engine">Waiting for endpoint test</div></div><div class="actions"><button id="export" disabled>Export chat</button><button id="clear">Clear chat</button></div></div>
+<div id="chat" aria-live="polite"><div class="welcome"><div style="font-size:36px">✧</div><strong>Welcome to CHROMIA 5.1</strong><p>Connect a Nemotron-compatible inference endpoint to begin. The conversation is held in this page's memory and is not stored by this app.</p></div></div>
+<div class="composer"><textarea id="prompt" placeholder="Connect an endpoint before chatting…" maxlength="12000" disabled></textarea><div class="composerfoot"><span class="muted small">Enter to send · Shift + Enter for a new line</span><button id="send" class="primary" disabled>Send ↗</button></div></div>
+</section>
+<footer>CHROMIA AI 5.1 · Nemotron is remote inference · Browser client only · No bundled model weights</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const endpointEl=$("endpoint"),modelEl=$("model"),keyEl=$("key"),statusEl=$("status"),chat=$("chat"),promptEl=$("prompt"),sendBtn=$("send");
+let history=[],busy=false,connected=false;
+const SYSTEM="You are CHROMIA, a helpful, honest AI assistant. Be warm, thoughtful, and clear. Be transparent that you are an AI system; do not claim to be human, conscious, or to have feelings or experiences. Do not claim access to information or tools you do not have.";
+function setStatus(message,kind="muted"){statusEl.className=kind;statusEl.textContent=message}
+function endpointUrl(){
+ const raw=endpointEl.value.trim().replace(/\/+$/,"");
+ if(!raw)throw new Error("Enter your provider's endpoint base URL.");
+ let u;try{u=new URL(raw)}catch{throw new Error("The endpoint URL is invalid.")}
+ if(u.protocol!=="https:" && !(u.protocol==="http:" && ["localhost","127.0.0.1"].includes(u.hostname)))throw new Error("Use HTTPS. HTTP is allowed only for localhost testing.");
+ return /\/chat\/completions$/.test(raw)?raw:raw+"/chat/completions";
+}
+function authHeaders(){const key=keyEl.value.trim();if(!key)throw new Error("Enter the API key issued by your inference provider.");return {"Authorization":"Bearer "+key,"Content-Type":"application/json"}}
+function addMessage(role,content){
+ if(chat.querySelector(".welcome"))chat.innerHTML="";
+ const box=document.createElement("div");box.className="msg "+role;
+ const who=document.createElement("span");who.className="who";who.textContent=role==="user"?"You":"CHROMIA";
+ const body=document.createElement("div");body.textContent=content;box.append(who,body);chat.append(box);chat.scrollTop=chat.scrollHeight;return body;
+}
+async function request(messages,maxTokens){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),120000);
+ try{
+  const res=await fetch(endpointUrl(),{method:"POST",mode:"cors",credentials:"omit",headers:authHeaders(),signal:controller.signal,body:JSON.stringify({model:modelEl.value.trim(),messages,max_tokens:maxTokens,temperature:Number($("temperature").value)})});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error("Provider returned HTTP "+res.status+": "+(data.error?.message||data.message||res.statusText||"Request failed"));
+  const choice=data.choices?.[0],content=choice?.message?.content;
+  if(typeof content!=="string"||!content.trim())throw new Error("The endpoint responded but returned no assistant text. Check that it supports OpenAI-compatible chat completions.");
+  return {content,model:data.model||modelEl.value.trim()};
+ }finally{clearTimeout(timer)}
+}
+$("test").addEventListener("click",async()=>{
+ $("test").disabled=true;setStatus("Testing endpoint with a short request…","warn");
+ try{const r=await request([{role:"user",content:"Reply with exactly: CHROMIA NEMOTRON CONNECTION OK"}],32);connected=true;promptEl.disabled=false;sendBtn.disabled=false;$("engine").textContent="Connected · "+r.model;setStatus("Connection successful. The endpoint generated a real response: "+r.content,"good")}
+ catch(e){connected=false;promptEl.disabled=true;sendBtn.disabled=true;$("engine").textContent="Endpoint not verified";setStatus((e.name==="AbortError"?"Request timed out. ":"Connection failed. ")+e.message+" A browser CORS or network-filter error may also prevent access; do not bypass school restrictions. Ask school IT to approve the provider if it is blocked.","bad")}
+ finally{$("test").disabled=false}
+});
+$("forget").addEventListener("click",()=>{keyEl.value="";connected=false;promptEl.disabled=true;sendBtn.disabled=true;$("engine").textContent="API key cleared";setStatus("API key cleared from this page's memory.","muted")});
+async function send(){
+ const content=promptEl.value.trim();if(!content||busy||!connected)return;
+ promptEl.value="";history.push({role:"user",content});addMessage("user",content);const bubble=addMessage("assistant","Thinking…");
+ busy=true;sendBtn.disabled=true;promptEl.disabled=true;$("engine").textContent="Generating with remote Nemotron endpoint…";
+ try{
+  const msgs=[{role:"system",content:SYSTEM},...history.slice(-16)];
+  const r=await request(msgs,Number($("maxTokens").value));bubble.textContent=r.content;history.push({role:"assistant",content:r.content});$("engine").textContent="Ready · "+r.model;setStatus("Response received from the configured remote endpoint.","good");
+ }catch(e){bubble.textContent="Request failed: "+(e.name==="AbortError"?"Timed out after 120 seconds.":e.message);bubble.parentElement.classList.add("bad");$("engine").textContent="Request failed";setStatus("The online response failed. Your local chat history remains in this page.","bad")}
+ finally{busy=false;promptEl.disabled=!connected;sendBtn.disabled=!connected;promptEl.focus();$("export").disabled=history.length===0}
+}
+sendBtn.addEventListener("click",send);promptEl.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
+$("clear").addEventListener("click",()=>{history=[];chat.innerHTML='<div class="welcome"><div style="font-size:36px">✧</div><strong>Conversation cleared</strong><p>Start a new conversation whenever you are ready.</p></div>';$("export").disabled=true});
+$("export").addEventListener("click",()=>{const txt=history.map(m=>(m.role==="user"?"You":"CHROMIA")+":\n"+m.content).join("\n\n");const a=document.createElement("a"),u=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.href=u;a.download="chromia-nemotron-chat.txt";a.click();URL.revokeObjectURL(u)});
+</script>
+</body></html>
